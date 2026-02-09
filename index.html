@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capital Clicker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro">
+  <main class="app">
+    <section class="panel" id="panel">
+      <div class="intro-only">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <div class="badge">Map Game</div>
+            <h1>Capital Clicker</h1>
+            <p class="subtitle">Find 20 random capitals. You have 20 seconds each. Faster + closer = more points.</p>
+
+            <div class="intro-stats">
+              <div class="stat-card">
+                <div class="stat-value">20</div>
+                <div class="stat-label">Questions</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">20s</div>
+                <div class="stat-label">Per round</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">1,000</div>
+                <div class="stat-label">Max points</div>
+              </div>
+            </div>
+
+            <div class="intro-actions">
+              <button id="startBtn" class="primary">Start Game</button>
+              <div class="hint">Press D to toggle debug city markers.</div>
+            </div>
+          </div>
+
+          <div class="intro-side">
+            <div class="scores-block">
+              <div class="label">Top scores</div>
+              <ol id="scoreListIntro" class="scores"></ol>
+            </div>
+
+            <div class="rules">
+              <div class="label">How scoring works</div>
+              <div>Closer clicks score higher.</div>
+              <div>Time left boosts points.</div>
+              <div>Top 10 scores are saved.</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="credit">
+          Map: BlankMap-Equirectangular.svg (CC0, Wikimedia Commons). Data: capitals.csv (MIT, Fil gist).
+        </p>
+      </div>
+
+      <div class="hud">
+        <div class="target">
+          <div class="label">Where is</div>
+          <div id="capitalName" class="capital">Loading…</div>
+          <div id="countryName" class="country">&nbsp;</div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat">
+            <div class="icon">Q</div>
+            <div class="value"><span id="questionIndex">0</span>/<span id="questionTotal">20</span></div>
+            <div class="label">Question</div>
+          </div>
+          <div class="stat">
+            <div class="icon">P</div>
+            <div class="value"><span id="totalPoints">0</span></div>
+            <div class="label">Total Points</div>
+          </div>
+          <div class="stat last">
+            <div class="icon">+ </div>
+            <div class="value"><span id="lastPoints">0</span></div>
+            <div class="label">Last Points</div>
+          </div>
+          <div class="stat timer-stat">
+            <div class="timer-ring" id="timerRing">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="track" cx="22" cy="22" r="18"></circle>
+                <circle class="progress" id="timerProgress" cx="22" cy="22" r="18"></circle>
+              </svg>
+              <div class="time-text"><span id="timeLeft">20.0</span><span class="unit">s</span></div>
+            </div>
+            <div class="label">Time Left</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="nextBtn" class="primary" disabled>Next</button>
+          <button id="resetBtn" class="ghost">Restart</button>
+        </div>
+
+        <div class="hud-toggle">
+          <button id="toggleHudBtn" class="ghost mini">Details</button>
+        </div>
+
+        <div class="scores-block compact">
+          <div class="label">Top scores</div>
+          <ol id="scoreListHud" class="scores"></ol>
+        </div>
+
+        <div class="hint">Press D to toggle debug city markers.</div>
+
+        <div id="feedback" class="feedback">&nbsp;</div>
+      </div>
+    </section>
+
+    <section class="map-wrap">
+      <div class="map-frame">
+        <div id="mapSvg" class="map-svg" aria-label="World map"></div>
+        <svg id="overlay" aria-label="Capital click overlay"></svg>
+        <div id="scoreRibbon" class="score-ribbon">
+          <span id="ribbonPoints">+0</span>
+          <span id="ribbonStreak" class="bonus"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nameModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-card">
+      <h2 id="nameModalTitle">Top 10 Score!</h2>
+      <p id="rankLine">You placed #</p>
+      <p>Enter your name to save your score.</p>
+      <input id="nameInput" type="text" maxlength="20" placeholder="Your name" />
+      <div class="modal-actions">
+        <button id="saveNameBtn" class="primary">Save</button>
+        <button id="skipNameBtn" class="ghost">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/world.js"></script>
+  <script src="data/capitals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
